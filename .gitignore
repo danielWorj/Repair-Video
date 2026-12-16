@@ -1,0 +1,15 @@
+# Python
+engine/.venv/
+engine/build/
+engine/dist/
+__pycache__/
+*.pyc
+*.spec
+# Flutter
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+# divers
+dist/
+*.part
