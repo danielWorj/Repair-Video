@@ -56,7 +56,7 @@ def cmd_scan(args):
 
 def default_cache():
     base = os.environ.get('LOCALAPPDATA') or os.path.expanduser('~')
-    return os.path.join(base, 'ReparVideo', 'library.json')
+    return os.path.join(base, 'ReVideo', 'library.json')
 
 
 def cmd_repair(args):

@@ -201,9 +201,12 @@ class _HomePageState extends State<HomePage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(children: [
-                Icon(Icons.healing, color: scheme.primary, size: 30),
-                const SizedBox(width: 10),
-                Text('ReparVideo', style: Theme.of(context).textTheme.headlineSmall),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset('assets/logo.png', width: 40, height: 40),
+                ),
+                const SizedBox(width: 12),
+                Text('ReVideo', style: Theme.of(context).textTheme.headlineSmall),
                 const SizedBox(width: 12),
                 Text('répare les vidéos MP4 dont l\'en-tête est brouillé',
                     style: TextStyle(color: scheme.onSurfaceVariant)),

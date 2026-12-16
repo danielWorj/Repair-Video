@@ -3,23 +3,25 @@ import 'package:flutter/material.dart';
 import 'home_page.dart';
 
 void main() {
-  runApp(const ReparVideoApp());
+  runApp(const ReVideoApp());
 }
 
-class ReparVideoApp extends StatelessWidget {
-  const ReparVideoApp({super.key});
+const brand = Color(0xFFEF5A21);
+
+class ReVideoApp extends StatelessWidget {
+  const ReVideoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ReparVideo',
+      title: 'ReVideo',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E6BE6)),
+        colorScheme: ColorScheme.fromSeed(seedColor: brand),
         useMaterial3: true,
       ),
       darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E6BE6), brightness: Brightness.dark),
+        colorScheme: ColorScheme.fromSeed(seedColor: brand, brightness: Brightness.dark),
         useMaterial3: true,
       ),
       home: const HomePage(),

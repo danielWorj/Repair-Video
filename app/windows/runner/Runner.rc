@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.reparvideo" "\0"
-            VALUE "FileDescription", "ReparVideo" "\0"
+            VALUE "CompanyName", "ReVideo" "\0"
+            VALUE "FileDescription", "ReVideo" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "reparvideo" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.reparvideo. All rights reserved." "\0"
-            VALUE "OriginalFilename", "reparvideo.exe" "\0"
-            VALUE "ProductName", "ReparVideo" "\0"
+            VALUE "InternalName", "ReVideo" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 ReVideo" "\0"
+            VALUE "OriginalFilename", "ReVideo.exe" "\0"
+            VALUE "ProductName", "ReVideo" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

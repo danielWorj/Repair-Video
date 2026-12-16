@@ -1,4 +1,4 @@
-# ReparVideo
+# ReVideo
 
 Application Windows qui répare les vidéos MP4 dont certains blocs de 8 Ko ont été brouillés au téléchargement
 (début du fichier, autour de 1 Mo et de 2 Mo). Ces fichiers ne s'ouvrent dans aucun lecteur : l'en-tête et
@@ -6,12 +6,12 @@ une partie de l'index sont illisibles, alors que l'image et le son sont presque 
 
 ## Utilisation
 
-1. Dézipper `ReparVideo-windows.zip` puis lancer `reparvideo.exe`.
+1. Dézipper `ReVideo-vX.Y.Z-windows.zip` puis lancer `ReVideo.exe`.
 2. Glisser-déposer un dossier (ou des vidéos), ou coller son chemin puis cliquer **Analyser**.
 3. Cliquer **Réparer**. Chaque vidéo réparée est écrite à côté de l'originale sous le nom `…_repare.mp4`.
    Les fichiers d'origine ne sont jamais modifiés.
 
-Les **modèles** sont des vidéos saines venant de la même source (même encodeur). Par défaut, ReparVideo les
+Les **modèles** sont des vidéos saines venant de la même source (même encodeur). Par défaut, ReVideo les
 cherche dans le dossier parent des vidéos à réparer. On peut aussi choisir un dossier de modèles.
 
 ## Ce qui est réparé

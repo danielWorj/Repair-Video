@@ -72,24 +72,24 @@ jobs:
       - name: Assemblage du zip
         shell: pwsh
         run: |
-          $out = "dist/ReparVideo"
+          $out = "dist/ReVideo"
           New-Item -ItemType Directory -Force $out | Out-Null
           Copy-Item -Recurse app/build/windows/x64/runner/Release/* $out
           Copy-Item -Recurse engine/dist/reparvideo-engine "$out/engine"
           Copy-Item README.md $out
-          Compress-Archive -Path $out -DestinationPath "dist/ReparVideo-${{ steps.version.outputs.value }}-windows.zip"
+          Compress-Archive -Path $out -DestinationPath "dist/ReVideo-${{ steps.version.outputs.value }}-windows.zip"
 
       - name: Artefact
         uses: actions/upload-artifact@v4
         with:
-          name: ReparVideo-${{ steps.version.outputs.value }}-windows
-          path: dist/ReparVideo
+          name: ReVideo-${{ steps.version.outputs.value }}-windows
+          path: dist/ReVideo
           retention-days: 30
 
       - name: Release GitHub
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
-          name: ReparVideo ${{ steps.version.outputs.value }}
-          files: dist/ReparVideo-${{ steps.version.outputs.value }}-windows.zip
+          name: ReVideo ${{ steps.version.outputs.value }}
+          files: dist/ReVideo-${{ steps.version.outputs.value }}-windows.zip
           generate_release_notes: true
