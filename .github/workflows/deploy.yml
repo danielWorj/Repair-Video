@@ -1,0 +1,95 @@
+name: Deploy
+
+# - push sur main / pull request : tests + build, zip disponible dans l'onglet Actions (artefact)
+# - tag v* (ex. v0.1.0)          : même build, publié en Release GitHub avec le zip
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Build Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.ref_type }}" -eq "tag") { $v = "${{ github.ref_name }}" } else { $v = "dev-$("${{ github.sha }}".Substring(0,7))" }
+          "value=$v" >> $env:GITHUB_OUTPUT
+
+      # ---------- moteur Python ----------
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Moteur - dépendances et tests
+        working-directory: engine
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+          python -m unittest discover -s tests -v
+
+      - name: Moteur - exécutable (PyInstaller)
+        working-directory: engine
+        run: pyinstaller --noconfirm --clean --onedir --noconsole --name reparvideo-engine --collect-all av reparvideo_engine.py
+
+      - name: Moteur - test de fumée
+        shell: pwsh
+        run: |
+          $out = & engine/dist/reparvideo-engine/reparvideo-engine.exe scan engine/tests | Out-String
+          Write-Output $out
+          if ($out -notmatch '"event": "done"') { throw "Le moteur packagé ne répond pas." }
+
+      # ---------- application Flutter ----------
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Application - analyse et build
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter build windows --release
+
+      # ---------- assemblage ----------
+      - name: Assemblage du zip
+        shell: pwsh
+        run: |
+          $out = "dist/ReparVideo"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item -Recurse app/build/windows/x64/runner/Release/* $out
+          Copy-Item -Recurse engine/dist/reparvideo-engine "$out/engine"
+          Copy-Item README.md $out
+          Compress-Archive -Path $out -DestinationPath "dist/ReparVideo-${{ steps.version.outputs.value }}-windows.zip"
+
+      - name: Artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReparVideo-${{ steps.version.outputs.value }}-windows
+          path: dist/ReparVideo
+          retention-days: 30
+
+      - name: Release GitHub
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ReparVideo ${{ steps.version.outputs.value }}
+          files: dist/ReparVideo-${{ steps.version.outputs.value }}-windows.zip
+          generate_release_notes: true

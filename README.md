@@ -31,7 +31,7 @@ Les blocs brouillés au milieu des données d'image restent perdus : ils donnent
   `python reparvideo_engine.py scan DOSSIER` ou `python reparvideo_engine.py repair [--library DOSSIER] FICHIERS…`.
   Il émet une ligne JSON par événement.
 - `app/` : interface Flutter (Windows). Elle lance `engine/reparvideo-engine.exe`.
-- `.github/workflows/build.yml` : compile le moteur (PyInstaller) et l'application, puis produit le zip.
+- `.github/workflows/deploy.yml` : à chaque push, teste et compile le moteur (PyInstaller) et l'application, puis produit le zip (onglet Actions).
   Un tag `v*` publie une release.
 
 ## Développement
